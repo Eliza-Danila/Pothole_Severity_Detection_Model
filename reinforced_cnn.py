@@ -17,6 +17,9 @@ from PIL import Image
 from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 from torchvision.models import resnet50, ResNet50_Weights
+from sklearn.cluster import MiniBatchKMeans
+from scipy.optimize import linear_sum_assignment
+from sklearn.preprocessing import StandardScaler
 
 my_job_id = os.environ["SLURM_JOBID"]
 
@@ -41,6 +44,69 @@ def labeling(labels_csv):
         labels[row["filename"]] = label_map[row["label"]]
 
     return labels
+
+NUM_SEVERITIES = 4
+
+# REWARD[predicted, true]: +1 exact, +0.5 pothole but wrong severity, 0 otherwise
+REWARD = np.zeros((NUM_SEVERITIES, NUM_SEVERITIES))
+for p in range(NUM_SEVERITIES):
+    for t in range(NUM_SEVERITIES):
+        if p == t:
+            REWARD[p, t] = 1.0
+        elif p > 0 and t > 0:
+            REWARD[p, t] = 0.5
+
+def compute_rewards(pred_severity, true_severity):
+    return REWARD[pred_severity, true_severity]
+
+@torch.no_grad()
+def extract_features(model, dataset, batch_size=256):
+    model.to(device).eval()
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
+    feats = [model.features(x.to(device)).cpu() for x, i in loader]
+    return torch.cat(feats).numpy()
+
+
+def reward_mapping(cluster_id, labeled_idx, labeled_true):
+    # Name the clusters by maximizing total reward (no labels used as targets)
+    in_cluster = cluster_id[labeled_idx]
+    gain = np.zeros((NUM_SEVERITIES, NUM_SEVERITIES))
+    for c in range(NUM_SEVERITIES):
+        for s in range(NUM_SEVERITIES):
+            gain[c, s] = REWARD[s, labeled_true[in_cluster == c]].sum()
+    rows, cols = linear_sum_assignment(-gain)
+    return dict(zip(rows, cols))
+
+
+def cluster_images(features, labeled_idx, labeled_true, Q=None,
+                   labeled_weight=50.0, seed=42):
+    f = StandardScaler().fit_transform(features)
+
+    if Q is None:
+        # Round 0 only: ordinary K-means, then name clusters by reward
+        km = MiniBatchKMeans(n_clusters=NUM_SEVERITIES, n_init=10,
+                             batch_size=2048, random_state=seed)
+        cid = km.fit_predict(f)
+        mapping = reward_mapping(cid, labeled_idx, labeled_true)
+        sev = np.array([mapping[c] for c in cid])
+        Q = np.eye(NUM_SEVERITIES, dtype=np.float32)[sev]
+
+    # Means come from the persistent targets; moved labeled images count more
+    w = np.ones(len(f), dtype=np.float32)
+    w[labeled_idx] = labeled_weight
+    W = Q * w[:, None]
+    means = (W.T @ f) / (W.sum(axis=0)[:, None] + 1e-8)
+
+    dist = np.linalg.norm(f[:, None, :] - means[None, :, :], axis=2)
+    return dist.argmin(axis=1), means
+
+
+# Transition matrix for the spec's move: 50/50 to the adjacent clusters
+MOVE = np.zeros((NUM_SEVERITIES, NUM_SEVERITIES))
+for c in range(NUM_SEVERITIES):
+    nb = [n for n in (c - 1, c + 1) if 0 <= n < NUM_SEVERITIES]
+    for n in nb:
+        MOVE[c, n] = 1.0 / len(nb)
 
 
 #Loading Dataset Class
