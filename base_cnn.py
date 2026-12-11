@@ -189,6 +189,7 @@ class NeuralNetwork(pl.LightningModule):
         self.freeze_backbone = freeze_backbone
 
         self.backbone = resnet50(weights=ResNet50_Weights.IMAGENET1K_V2)
+        # swap the 1000-class ImageNet head for a 4-class severity head
 
         self.backbone.fc = torch.nn.Sequential(
             torch.nn.Dropout(0.5),

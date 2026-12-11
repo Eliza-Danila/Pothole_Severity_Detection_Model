@@ -1,0 +1,760 @@
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA A30') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+wandb: WARNING The anonymous setting has no effect and will be removed in a future version.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /scratch/user/u.ed346703/.netrc.
+wandb: Currently logged in as: eliza-danila04 (eliza-danila04-middle-tennessee-state-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in wandb/run-20261210_161942-mxrmof8d
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run 434691
+wandb: ⭐️ View project at https://wandb.ai/eliza-danila04-middle-tennessee-state-university/Reinforced-CNN
+wandb: 🚀 View run at https://wandb.ai/eliza-danila04-middle-tennessee-state-university/Reinforced-CNN/runs/mxrmof8d
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+GPU is present: True
+GPU Name: NVIDIA A30
+GPU Count: 1
+GPU Properties: _CudaDeviceProperties(name='NVIDIA A30', major=8, minor=0, total_memory=24163MB, multi_processor_count=56, uuid=8f5be169-71c8-9574-7c29-e043a030724a, pci_bus_id=225, pci_device_id=0, pci_domain_id=0, L2_cache_size=24MB)
+===============================================================================================
+Layer (type:depth-idx)                        Output Shape              Param #
+===============================================================================================
+NeuralNetwork                                 [1, 4]                    --
+├─ResNet: 1-1                                 [1, 2048]                 --
+│    └─Conv2d: 2-1                            [1, 64, 112, 112]         (9,408)
+│    └─BatchNorm2d: 2-2                       [1, 64, 112, 112]         (128)
+│    └─ReLU: 2-3                              [1, 64, 112, 112]         --
+│    └─MaxPool2d: 2-4                         [1, 64, 56, 56]           --
+│    └─Sequential: 2-5                        [1, 256, 56, 56]          --
+│    │    └─Bottleneck: 3-1                   [1, 256, 56, 56]          (75,008)
+│    │    └─Bottleneck: 3-2                   [1, 256, 56, 56]          (70,400)
+│    │    └─Bottleneck: 3-3                   [1, 256, 56, 56]          (70,400)
+│    └─Sequential: 2-6                        [1, 512, 28, 28]          --
+│    │    └─Bottleneck: 3-4                   [1, 512, 28, 28]          (379,392)
+│    │    └─Bottleneck: 3-5                   [1, 512, 28, 28]          (280,064)
+│    │    └─Bottleneck: 3-6                   [1, 512, 28, 28]          (280,064)
+│    │    └─Bottleneck: 3-7                   [1, 512, 28, 28]          (280,064)
+│    └─Sequential: 2-7                        [1, 1024, 14, 14]         --
+│    │    └─Bottleneck: 3-8                   [1, 1024, 14, 14]         (1,512,448)
+│    │    └─Bottleneck: 3-9                   [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-10                  [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-11                  [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-12                  [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-13                  [1, 1024, 14, 14]         (1,117,184)
+│    └─Sequential: 2-8                        [1, 2048, 7, 7]           --
+│    │    └─Bottleneck: 3-14                  [1, 2048, 7, 7]           (6,039,552)
+│    │    └─Bottleneck: 3-15                  [1, 2048, 7, 7]           (4,462,592)
+│    │    └─Bottleneck: 3-16                  [1, 2048, 7, 7]           (4,462,592)
+│    └─AdaptiveAvgPool2d: 2-9                 [1, 2048, 1, 1]           --
+│    └─Identity: 2-10                         [1, 2048]                 --
+├─Sequential: 1-2                             [1, 128]                  --
+│    └─Linear: 2-11                           [1, 128]                  262,272
+│    └─ReLU: 2-12                             [1, 128]                  --
+├─Sequential: 1-3                             [1, 4]                    --
+│    └─Dropout: 2-13                          [1, 128]                  --
+│    └─Linear: 2-14                           [1, 4]                    516
+===============================================================================================
+Total params: 23,770,820
+Trainable params: 262,788
+Non-trainable params: 23,508,032
+Total mult-adds (Units.GIGABYTES): 4.09
+===============================================================================================
+Input size (MB): 0.60
+Forward/backward pass size (MB): 177.82
+Params size (MB): 95.08
+Estimated Total Size (MB): 273.51
+===============================================================================================
+SLURM auto-requeueing enabled. Setting signal handlers.
+===============================================================================================
+Layer (type:depth-idx)                        Output Shape              Param #
+===============================================================================================
+ReinforcedNetwork                             [1, 4]                    --
+├─ResNet: 1-1                                 [1, 2048]                 --
+│    └─Conv2d: 2-1                            [1, 64, 112, 112]         (9,408)
+│    └─BatchNorm2d: 2-2                       [1, 64, 112, 112]         (128)
+│    └─ReLU: 2-3                              [1, 64, 112, 112]         --
+│    └─MaxPool2d: 2-4                         [1, 64, 56, 56]           --
+│    └─Sequential: 2-5                        [1, 256, 56, 56]          --
+│    │    └─Bottleneck: 3-1                   [1, 256, 56, 56]          (75,008)
+│    │    └─Bottleneck: 3-2                   [1, 256, 56, 56]          (70,400)
+│    │    └─Bottleneck: 3-3                   [1, 256, 56, 56]          (70,400)
+│    └─Sequential: 2-6                        [1, 512, 28, 28]          --
+│    │    └─Bottleneck: 3-4                   [1, 512, 28, 28]          (379,392)
+│    │    └─Bottleneck: 3-5                   [1, 512, 28, 28]          (280,064)
+│    │    └─Bottleneck: 3-6                   [1, 512, 28, 28]          (280,064)
+│    │    └─Bottleneck: 3-7                   [1, 512, 28, 28]          (280,064)
+│    └─Sequential: 2-7                        [1, 1024, 14, 14]         --
+│    │    └─Bottleneck: 3-8                   [1, 1024, 14, 14]         (1,512,448)
+│    │    └─Bottleneck: 3-9                   [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-10                  [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-11                  [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-12                  [1, 1024, 14, 14]         (1,117,184)
+│    │    └─Bottleneck: 3-13                  [1, 1024, 14, 14]         (1,117,184)
+│    └─Sequential: 2-8                        [1, 2048, 7, 7]           --
+│    │    └─Bottleneck: 3-14                  [1, 2048, 7, 7]           (6,039,552)
+│    │    └─Bottleneck: 3-15                  [1, 2048, 7, 7]           (4,462,592)
+│    │    └─Bottleneck: 3-16                  [1, 2048, 7, 7]           (4,462,592)
+│    └─AdaptiveAvgPool2d: 2-9                 [1, 2048, 1, 1]           --
+│    └─Identity: 2-10                         [1, 2048]                 --
+├─Sequential: 1-2                             [1, 128]                  --
+│    └─Linear: 2-11                           [1, 128]                  262,272
+│    └─ReLU: 2-12                             [1, 128]                  --
+├─Sequential: 1-3                             [1, 4]                    --
+│    └─Dropout: 2-13                          [1, 128]                  --
+│    └─Linear: 2-14                           [1, 4]                    516
+===============================================================================================
+Total params: 23,770,820
+Trainable params: 262,788
+Non-trainable params: 23,508,032
+Total mult-adds (Units.GIGABYTES): 4.09
+===============================================================================================
+Input size (MB): 0.60
+Forward/backward pass size (MB): 177.82
+Params size (MB): 95.08
+Estimated Total Size (MB): 273.51
+===============================================================================================
+Round 0: mean reward 0.432, fraction at +1 0.31, sizes [6938, 2128, 10443, 9461]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.13it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 1: mean reward 0.536, fraction at +1 0.42, sizes [6789, 2264, 10284, 9633]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 6.95it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 2: mean reward 0.589, fraction at +1 0.47, sizes [6817, 2454, 10276, 9423]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.14it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 3: mean reward 0.620, fraction at +1 0.50, sizes [6550, 2495, 10287, 9638]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.02it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 4: mean reward 0.672, fraction at +1 0.54, sizes [6552, 2411, 10573, 9434]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.10it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 5: mean reward 0.672, fraction at +1 0.55, sizes [6353, 2332, 10743, 9542]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.06it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 6: mean reward 0.693, fraction at +1 0.56, sizes [6043, 2260, 11086, 9581]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.05it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 7: mean reward 0.698, fraction at +1 0.56, sizes [5638, 2162, 11334, 9836]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.07it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 8: mean reward 0.734, fraction at +1 0.60, sizes [5402, 2081, 11504, 9983]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 6.91it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 9: mean reward 0.734, fraction at +1 0.59, sizes [4950, 1957, 11391, 10672]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.05it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 10: mean reward 0.719, fraction at +1 0.58, sizes [4507, 1840, 11444, 11179]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 6.88it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 11: mean reward 0.682, fraction at +1 0.54, sizes [4287, 1869, 11456, 11358]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.14it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 12: mean reward 0.661, fraction at +1 0.52, sizes [4059, 1846, 11860, 11205]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 6.88it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 13: mean reward 0.651, fraction at +1 0.51, sizes [3775, 1824, 12068, 11303]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.16it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 14: mean reward 0.641, fraction at +1 0.50, sizes [3360, 1797, 12411, 11402]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 6.97it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 15: mean reward 0.589, fraction at +1 0.45, sizes [3096, 1788, 12589, 11497]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.04it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 16: mean reward 0.594, fraction at +1 0.46, sizes [3003, 1831, 12781, 11355]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 6.93it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 17: mean reward 0.589, fraction at +1 0.46, sizes [3120, 1860, 12845, 11145]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.04it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 18: mean reward 0.604, fraction at +1 0.48, sizes [3185, 1853, 13122, 10810]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.15it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Round 19: mean reward 0.589, fraction at +1 0.46, sizes [2962, 1883, 13152, 10973]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type             ┃ Params ┃ Mode ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ 0 │ backbone          │ ResNet           │ 23.5 M │ eval │     0 │
+│ 1 │ embed             │ Sequential       │  262 K │ eval │     0 │
+│ 2 │ head              │ Sequential       │    516 │ eval │     0 │
+│ 3 │ output_activation │ Softmax          │      0 │ eval │     0 │
+│ 4 │ network_metrics   │ ModuleDict       │      0 │ eval │     0 │
+│ 5 │ network_loss      │ CrossEntropyLoss │      0 │ eval │     0 │
+└───┴───────────────────┴──────────────────┴────────┴──────┴───────┘
+Trainable params: 262 K                                                         
+Non-trainable params: 23.5 M                                                    
+Total params: 23.8 M                                                            
+Total estimated model params size (MB): 95.083                                  
+Modules in train mode: 0                                                        
+Modules in eval mode: 161                                                       
+Total FLOPs: 0                                                                  
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/loops/fit_loop.py:538: Found 162 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 0:00:07 • 0:00:00 7.02it/s v_num: of8d
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+SLURM auto-requeueing enabled. Setting signal handlers.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:431: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/opt/conda/lib/python3.13/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/opt/conda/lib/python3.13/site-packages/torch/utils/data/dataloader.py:437: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 1, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃      Validate metric      ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│          val_acc          │    0.14000000059604645    │
+│         val_loss          │    10.138256072998047     │
+└───────────────────────────┴───────────────────────────┘
+Validation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2/2 0:00:00 • 0:00:00 38.82it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+SLURM auto-requeueing enabled. Setting signal handlers.
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃        Test metric        ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│         test_acc          │           0.25            │
+│         test_loss         │      9.4218168258667      │
+└───────────────────────────┴───────────────────────────┘
+Testing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 32.40it/s 
+Validation accuracy: 0.12000000 0.22000000 0.23999999 0.14000000 0.25999999 0.23999999 0.23999999 0.25999999 0.25999999 0.25999999 0.25999999 0.25999999 0.31999999 0.23999999 0.23999999 0.23999999 0.22000000 0.28000000 0.22000000 0.23999999 0.25999999 0.25999999 0.23999999 0.22000000 0.23999999 0.25999999 0.28000000 0.25999999 0.25999999 0.22000000 0.22000000 0.22000000 0.22000000 0.20000000 0.22000000 0.22000000 0.22000000 0.20000000 0.22000000 0.20000000 0.20000000 0.18000001 0.20000000 0.20000000 0.20000000 0.16000000 0.16000000 0.18000001 0.18000001 0.18000001 0.18000001 0.16000000 0.20000000 0.18000001 0.16000000 0.16000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.14000000 0.12000000 0.14000000 0.14000000 0.14000000
+Validation loss: 3.54049683 4.13988495 4.46459579 4.75459576 4.26406765 4.89594221 5.59029341 5.36504269 5.67993736 5.68711185 6.25618696 6.17040777 6.06995106 6.48668957 5.98831224 5.90447283 6.67772150 6.33125496 6.97467995 6.31537056 6.40590858 6.92074966 6.50290060 6.72099733 6.51802969 6.84895515 6.91023493 6.67050743 6.43564749 6.27219057 6.88254690 6.47943830 6.62167215 6.24529409 6.84405136 7.50221491 7.37602425 7.05289412 7.34840107 6.83209610 7.22143698 7.59039927 6.55171251 6.77901602 7.30958319 8.13255119 8.40092754 7.65610695 6.83300209 7.39209127 8.45820999 8.27718639 7.72844219 7.43948126 7.61384869 7.81805277 8.42178059 8.60417747 7.74452448 8.36039829 9.74541664 8.57379436 8.97981262 9.02074528 8.34599495 8.26793957 9.18237209 9.50746155 8.61149025 9.10944557 9.60913372 8.74910069 8.98741245 9.60144520 9.26491165 10.24192429 9.52780437 9.54995441 9.97080612 9.67644978 9.64985752 9.67405796 9.40531540 9.95707989 10.53777313 10.10717869 10.25177956 9.74797058 11.97572613 9.97576141 11.21743679 9.97276402 10.10029984 9.40042496 10.28941917 10.37718964 9.61701870 10.81026459 9.76988983 10.13825607 10.13825607
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33m434691[0m at: [34mhttps://wandb.ai/eliza-danila04-middle-tennessee-state-university/Reinforced-CNN/runs/mxrmof8d[0m

@@ -14,9 +14,10 @@ import pandas as pd
 import os
 from pathlib import Path
 from PIL import Image
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset, DataLoader, WeightedRandomSampler # RICK
 from torchvision import transforms
 from torchvision.models import resnet50, ResNet50_Weights
+# ALECIA
 from sklearn.cluster import MiniBatchKMeans
 from scipy.optimize import linear_sum_assignment
 from sklearn.preprocessing import StandardScaler
@@ -29,6 +30,9 @@ if torch.cuda.is_available():
     print("GPU Name:",torch.cuda.get_device_name())
     print("GPU Count:",torch.cuda.device_count())
     print("GPU Properties:",torch.cuda.get_device_properties())
+
+# RICK
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # Function that provides labeling when labels are needed in reward function
 def labeling(labels_csv):
@@ -45,6 +49,7 @@ def labeling(labels_csv):
 
     return labels
 
+# ALECIA
 NUM_SEVERITIES = 4
 
 # REWARD[predicted, true]: +1 exact, +0.5 pothole but wrong severity, 0 otherwise
@@ -108,6 +113,59 @@ for c in range(NUM_SEVERITIES):
     for n in nb:
         MOVE[c, n] = 1.0 / len(nb)
 
+
+# RICK
+def run_reinforcement(model, data_module, max_rounds=20, epochs_per_round=5,
+                      stop_fraction=0.95, loggers=None):
+    train_labels = data_module.get_train_labels().numpy()
+    labeled_idx = np.where(train_labels >= 0)[0]
+    labeled_true = train_labels[labeled_idx]
+
+    model.eval_labels = {"val": data_module.get_val_labels(),
+                         "test": data_module.get_test_labels()}
+
+    model.labeled_mask = torch.from_numpy(train_labels >= 0)
+    model.train_true = torch.from_numpy(train_labels).long()
+    
+    history = []
+    Q = None
+
+    for rnd in range(max_rounds):
+        feats = extract_features(model, data_module.data_train_eval)
+        severity, means = cluster_images(feats, labeled_idx, labeled_true, Q)
+
+        placement = severity[labeled_idx]
+        rewards = compute_rewards(placement, labeled_true)
+
+        # Targets: everyone keeps their cluster, except labeled images that
+        # earned less than +1, which move to the neighbors of that cluster
+        Q = np.eye(NUM_SEVERITIES, dtype=np.float32)[severity]
+        wrong = rewards < 1.0
+        Q[labeled_idx[wrong]] = MOVE[placement[wrong]]
+
+        frac_correct = float((rewards == 1.0).mean())
+        history.append({"round": rnd, "mean_reward": float(rewards.mean()),
+                        "frac_correct": frac_correct,
+                        "cluster_sizes": np.bincount(severity, minlength=NUM_SEVERITIES).tolist()})
+        print(f"Round {rnd}: mean reward {rewards.mean():.3f}, "
+              f"fraction at +1 {frac_correct:.2f}, sizes {history[-1]['cluster_sizes']}")
+
+        # cluster accuracy is not CNN accuracy, so keep training
+
+        model.soft_targets = torch.from_numpy(Q)
+        trainer = pl.Trainer(logger=loggers, max_epochs=epochs_per_round,
+                             limit_train_batches=50, enable_progress_bar=True,
+                             enable_checkpointing=False, log_every_n_steps=1)
+        trainer.fit(model, data_module)
+
+    return history, means
+
+@torch.no_grad()
+def predict_severity(model, dataset, batch_size=256):
+    model.to(device).eval()
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
+    preds = [model(x.to(device)).argmax(dim=1).cpu() for x, i in loader]
+    return torch.cat(preds).numpy()
 
 #Loading Dataset Class
 class PotholeImageDataset(Dataset):
@@ -265,13 +323,13 @@ class PotholeDataModule(pl.LightningDataModule):
     def get_test_labels(self):
         return self.labels["test"]
 
+    # RICK
     # Sets up the dataloader for train, val, test, and predict
     def train_dataloader(self):
-        return DataLoader(
-            self.data_train,
-            batch_size=self.batch_size,
-            num_workers=self.num_workers,
-            shuffle=True)
+        labels = self.labels["train"]
+        weights = torch.where(labels >= 0, torch.tensor(50.0), torch.tensor(1.0))
+        sampler = WeightedRandomSampler(weights, num_samples=len(weights), replacement=True)
+        return DataLoader(self.data_train, batch_size=self.batch_size, num_workers=self.num_workers, sampler=sampler)
 
     def val_dataloader(self):
         return DataLoader(
@@ -399,7 +457,7 @@ class LightningNetwork(NeuralNetwork):
         self.log('test_loss', loss, on_step=False, on_epoch=True)
         return loss
 
-# Define Trainable Module - COME BACK TO
+# Define Trainable Module
 class ReinforcedNetwork(LightningNetwork):
     def __init__(self, **kwargs):
         # This is the contructor, where we typically make
@@ -411,12 +469,83 @@ class ReinforcedNetwork(LightningNetwork):
             'acc': torchmetrics.classification.Accuracy(task='multiclass',
                                                         num_classes=self.output_shape[-1])
         })
-        # This creates a loss function
+        
         self.network_loss = torch.nn.CrossEntropyLoss()
+
+    # RICK
+        # Set from outside by the reinforcement loop
+        self.soft_targets = None
+        self.eval_labels = {}
+
+        # Policy-gradient settings
+        self.pg_coef = 1.0          # weight of the reward-based loss
+        self.entropy_coef = 0.01    # small bonus so the policy doesn't collapse
+        self.register_buffer("reward_table", torch.tensor(REWARD, dtype=torch.float32))
+        self.register_buffer("reward_baseline", torch.tensor(0.5))
+
+        # Set from outside by the reinforcement loop
+        self.labeled_mask = None    # True for the reward images
+        self.train_true = None      # true severities, only read to compute the reward
 
     def configure_optimizers(self):
         params = [p for p in self.parameters() if p.requires_grad]
         return torch.optim.AdamW(params, lr=1e-3, weight_decay=1e-2)
+
+    # RICK
+    def training_step(self, batch, batch_idx):
+        x, idx = batch
+        idx_cpu = idx.cpu()
+        logits = self(x)
+        is_lab = self.labeled_mask[idx_cpu].to(self.device)
+
+        loss = logits.sum() * 0.0   # keeps the graph valid if a group is empty
+
+        # Unlabeled images: learn the cluster targets, as before
+        if (~is_lab).any():
+            targets = self.soft_targets[idx_cpu].to(self.device)
+            ce = self.network_loss(logits[~is_lab], targets[~is_lab])
+            loss = loss + ce
+            self.log('train_ce_loss', ce, on_step=False, on_epoch=True, batch_size=x.size(0))
+
+        # Reward images: sample a severity, score it, reinforce it
+        if is_lab.any():
+            dist = torch.distributions.Categorical(logits=logits[is_lab])
+            action = dist.sample()
+            true = self.train_true[idx_cpu].to(self.device)[is_lab]
+            reward = self.reward_table[action, true]
+
+            advantage = (reward - self.reward_baseline).detach()
+            pg = -(advantage * dist.log_prob(action)).mean() \
+                - self.entropy_coef * dist.entropy().mean()
+            loss = loss + self.pg_coef * pg
+
+            self.reward_baseline = 0.9 * self.reward_baseline + 0.1 * reward.mean().detach()
+            self.log('train_sampled_reward', reward.mean(), on_step=False, on_epoch=True,
+                    batch_size=x.size(0))
+
+        all_targets = self.soft_targets[idx_cpu].to(self.device)
+        score = all_targets.gather(1, logits.argmax(dim=1).unsqueeze(1)).mean()
+        self.log('train_target_score', score, on_step=False, on_epoch=True, batch_size=x.size(0))
+        self.log('train_loss', loss, on_step=False, on_epoch=True, batch_size=x.size(0))
+        return loss
+
+    def _eval_step(self, batch, split):
+        x, idx = batch
+        y_true = self.eval_labels[split][idx.cpu()].to(self.device)
+        y_pred = self(x)
+        acc = (y_pred.argmax(dim=1) == y_true).float().mean()
+        self.log(f'{split}_acc', acc, on_step=False, on_epoch=True, batch_size=x.size(0))
+        loss = self.network_loss(y_pred, y_true)
+        self.log(f'{split}_loss', loss, on_step=False, on_epoch=True,
+                 batch_size=x.size(0))
+
+        return loss
+
+    def validation_step(self, batch, batch_idx):
+        return self._eval_step(batch, "val")
+
+    def test_step(self, batch, batch_idx):
+        return self._eval_step(batch, "test")
 
 model = ReinforcedNetwork(input_shape=data_module.input_shape,
                           output_shape=data_module.output_shape,
@@ -432,14 +561,15 @@ logger = pl.loggers.CSVLogger("logs",
 
 wandb_logger = pl.loggers.WandbLogger(project="Reinforced-CNN",name= my_job_id)
 
-trainer = pl.Trainer(logger=[logger,wandb_logger],
-                     max_epochs=300,
-                     enable_progress_bar=True,
-                     enable_checkpointing=False,
-                     log_every_n_steps=0,
-                     callbacks=[pl.callbacks.RichProgressBar(refresh_rate=20)])
+# RICK
+history, cluster_means = run_reinforcement(model, data_module,
+                                           max_rounds=20, epochs_per_round=5,
+                                           loggers=[logger, wandb_logger])
+pd.DataFrame(history).to_csv(f"logs/reward_history_{my_job_id}.csv", index=False)
 
-trainer.fit(model, data_module)
+trainer = pl.Trainer(logger=[logger, wandb_logger],
+                        enable_checkpointing=False,
+                        callbacks=[pl.callbacks.RichProgressBar(refresh_rate=20)])
 
 trainer.validate(model, data_module)
 
@@ -453,11 +583,11 @@ print("Validation accuracy:",*["%.8f"%(x) for x in
 print("Validation loss:",*["%.8f"%(x) for x in
                                results['val_loss'][np.logical_not(np.isnan(results["val_loss"]))]])
 
-print("Training accuracy:", *["%.8f"%(x) for x in
-    results['train_acc'][np.logical_not(np.isnan(results["train_acc"]))]])
+# print("Training accuracy:", *["%.8f"%(x) for x in
+#     results['train_acc'][np.logical_not(np.isnan(results["train_acc"]))]])
 
-print("Training loss:", *["%.8f"%(x) for x in
-    results['train_loss'][np.logical_not(np.isnan(results["train_loss"]))]])
+# print("Training loss:", *["%.8f"%(x) for x in
+#     results['train_loss'][np.logical_not(np.isnan(results["train_loss"]))]])
 
 # Save actual vs predicted for the notebook
 for split, ds, labels in [("val", data_module.data_val, data_module.get_val_labels()),
