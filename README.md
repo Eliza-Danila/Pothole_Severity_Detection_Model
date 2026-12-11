@@ -16,7 +16,6 @@ To run it, use these commands in the respective terminal:
 #### Boilerplate base_cnn.sh file:
 
 ```#!/bin/bash
-
 module load WebProxy
 
 srun singularity exec --nv -H ${SCRATCH} [PATHNAME].sif python base_cnn.py
@@ -29,7 +28,6 @@ srun singularity exec --nv -H ${SCRATCH} [PATHNAME].sif python base_cnn.py
 #### Boilerplate reinforced_cnn.sh file:
 
 ```#!/bin/bash
-
 module load WebProxy
 
 srun singularity exec --nv -H ${SCRATCH} [PATHNAME].sif python reinforced_cnn.py
